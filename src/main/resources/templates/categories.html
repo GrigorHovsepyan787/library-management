@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Categories Management - LibreDesk</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap"
+          rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+          rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3b82f6",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        display: ["Plus Jakarta Sans", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.75rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Inter', sans-serif;
+            }
+
+            h1, h2 {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 transition-colors duration-200 min-h-screen">
+
+<nav class="border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center space-x-10">
+            <div class="flex items-center space-x-2">
+                <span class="material-symbols-outlined text-primary text-3xl">auto_stories</span>
+                <span class="text-xl font-bold tracking-tight">Library</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a class="text-sm font-medium text-slate-500 hover:text-primary transition-colors" href="/members">Members</a>
+                <a class="text-sm font-semibold text-primary border-b-2 border-primary pt-1" href="/categories">Categories</a>
+                <a class="text-sm font-medium text-slate-500 hover:text-primary transition-colors" href="/books">Books</a>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4">
+            <button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    onclick="document.documentElement.classList.toggle('dark')">
+                <span class="material-symbols-outlined block dark:hidden">dark_mode</span>
+                <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+            </button>
+        </div>
+    </div>
+</nav>
+<main class="max-w-7xl mx-auto px-6 py-10">
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-slate-900 dark:text-white">Categories</h1>
+        <p class="text-slate-500 dark:text-slate-400 mt-1">Organize your library collection by defining thematic groups
+            and genres.</p>
+    </div>
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 mb-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <a href="/categories/add" class="bg-primary hover:bg-blue-600 text-white px-5 py-2 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
+                <span class="material-symbols-outlined text-lg">add_circle</span>
+                Add Category
+            </a>
+        </div>
+    </div>
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                <tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-24">
+                        ID
+                    </th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-64">
+                        Name
+                    </th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                        Description
+                    </th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right">
+                        Actions
+                    </th>
+                </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr th:each="c: ${categories}" class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                    <td th:text="${c.id}" class="px-6 py-4 text-sm font-medium text-slate-500"></td>
+                    <td th:text="${c.name}" class="px-6 py-4 text-sm font-semibold text-slate-900 dark:text-white"></td>
+                    <td th:text="${c.description}" class="px-6 py-4 text-sm text-slate-600 dark:text-slate-300">
+                    </td>
+                    <td class="px-6 py-4 text-right">
+                        <div class="flex items-center justify-end space-x-3">
+                            <a th:href="@{/categories/delete(id=${c.id})}"
+                               class="text-slate-400 hover:text-red-500 transition-colors flex items-center gap-1 group">
+                                <span class="material-symbols-outlined text-xl transition-transform group-hover:scale-110">delete</span>
+                                <span class="text-sm font-medium">Delete</span>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<div class="fixed top-0 right-0 -z-10 opacity-50 dark:opacity-20 pointer-events-none overflow-hidden h-full w-full">
+    <div class="absolute -top-[10%] -right-[10%] w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]"></div>
+    <div class="absolute top-[60%] -left-[5%] w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px]"></div>
+</div>
+
+</body>
+</html>
