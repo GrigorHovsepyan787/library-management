@@ -3,7 +3,7 @@ package org.example.librarymanagement.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.example.librarymanagement.model.Category;
-import org.example.librarymanagement.repository.CategoryRepository;
+import org.example.librarymanagement.service.CategoryService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,18 +16,18 @@ import java.util.List;
 @Controller
 @RequiredArgsConstructor
 public class CategoryController {
-    private final CategoryRepository categoryRepository;
+    private final CategoryService categoryService;
 
     @GetMapping("/categories")
     public String categories(ModelMap modelMap) {
-        List<Category> categories = categoryRepository.findAll();
+        List<Category> categories = categoryService.findAll();
         modelMap.addAttribute("categories", categories);
         return "categories";
     }
 
     @GetMapping("/categories/delete")
     public String deleteCategory(@RequestParam("id") Integer id){
-        categoryRepository.deleteById(id);
+        categoryService.deleteById(id);
         return "redirect:/categories";
     }
 
@@ -38,7 +38,7 @@ public class CategoryController {
 
     @PostMapping("/categories/add")
     public String addCategory(@ModelAttribute Category category){
-        categoryRepository.save(category);
+        categoryService.save(category);
         return "redirect:/categories";
     }
 }

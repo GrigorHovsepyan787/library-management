@@ -2,8 +2,7 @@ package org.example.librarymanagement.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.example.librarymanagement.model.Member;
-import org.example.librarymanagement.repository.BookRepository;
-import org.example.librarymanagement.repository.MemberRepository;
+import org.example.librarymanagement.service.MemberService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,24 +17,24 @@ import java.util.List;
 @Controller
 @RequiredArgsConstructor
 public class MemberController {
-    private final MemberRepository memberRepository;
+    private final MemberService memberService;
 
     @GetMapping("/members")
     public String members(ModelMap modelMap) {
-        List<Member> members = memberRepository.findAll();
+        List<Member> members = memberService.findAll();
         modelMap.addAttribute("members", members);
         return "members";
     }
 
     @GetMapping("/members/delete")
     public String deleteMember(@RequestParam("id") Integer id) {
-        memberRepository.deleteById(id);
+        memberService.deleteById(id);
         return "redirect:/members";
     }
 
     @GetMapping("/members/inspect")
     public String inspectMember(ModelMap modelMap, @RequestParam("id") Integer id){
-        Member member = memberRepository.findById(id).orElse(null);
+        Member member = memberService.findById(id);
         modelMap.addAttribute("member", member);
         return "/memberInspect";
     }
@@ -48,7 +47,7 @@ public class MemberController {
 
     @PostMapping("/members/add")
     public String addMember(@ModelAttribute Member member) {
-        memberRepository.save(member);
+        memberService.save(member);
         return "redirect:/members";
     }
 }

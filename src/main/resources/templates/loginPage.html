@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Sign In - LibreDesk</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap"
+          rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+          rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3b82f6",
+                        "background-light": "#f8fafc",
+                        "background-dark": "#0f172a",
+                    },
+                    fontFamily: {
+                        display: ["Plus Jakarta Sans", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.75rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style type="text/tailwindcss">
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+<nav class="w-full">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center">
+        <div class="flex items-center space-x-2">
+            <span class="material-symbols-outlined text-primary text-3xl">auto_stories</span>
+            <span class="text-xl font-bold tracking-tight">LibreDesk</span>
+        </div>
+    </div>
+</nav>
+<main class="flex-grow flex items-center justify-center px-6 pb-20">
+    <div class="w-full max-w-md">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 md:p-10 rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-none relative z-10">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-slate-900 dark:text-white">Sign In</h1>
+                <p class="text-slate-500 dark:text-slate-400 mt-2">Welcome back to LibreDesk</p>
+                <span th:if="${msg} != null">
+  <span style="color: red" th:text="${msg}"></span>
+</span>
+            </div>
+            <form th:action="@{/login}" method="post" class="space-y-6" onsubmit="return false;">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2" for="username">Email
+                        Address</label>
+                    <input class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none text-slate-900 dark:text-white"
+                           id="username" name="username" placeholder="" type="username"/>
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300" for="password">Password</label>
+                    </div>
+                    <input class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none text-slate-900 dark:text-white"
+                           id="password" name="password" placeholder="••••••••" type="password"/>
+                </div>
+                <button class="w-full bg-primary hover:bg-blue-600 text-white font-bold py-3.5 rounded-xl transition-colors duration-200 shadow-lg shadow-blue-500/30"
+                        type="submit">
+                    Login
+                </button>
+            </form>
+            <div class="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 text-center">
+                <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Don't have an account? <a class="text-primary font-semibold hover:underline" href="/registerPage">Create
+                    one</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</main>
+<div class="fixed top-0 right-0 -z-10 opacity-50 dark:opacity-20 pointer-events-none overflow-hidden h-full w-full">
+    <div class="absolute -top-[10%] -right-[10%] w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px]"></div>
+    <div class="absolute top-[60%] -left-[5%] w-[500px] h-[500px] bg-primary/10 rounded-full blur-[100px]"></div>
+</div>
+<div class="fixed bottom-6 right-6">
+    <button class="p-3 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-lg hover:scale-110 transition-transform"
+            onclick="document.documentElement.classList.toggle('dark')">
+        <span class="material-symbols-outlined block dark:hidden">dark_mode</span>
+        <span class="material-symbols-outlined hidden dark:block">light_mode</span>
+    </button>
+</div>
+
+</body>
+</html>
